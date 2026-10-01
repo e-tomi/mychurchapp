@@ -43,6 +43,13 @@ export default function EditMemberPage() {
   const [departments, setDepartments] = useState<
     { id: string; name: string }[]
     >([]);
+    const [leadershipRoles, setLeadershipRoles] = useState<
+    { id: string; name: string }[]
+    >([]);
+
+    const [selectedLeadershipRoles, setSelectedLeadershipRoles] = useState<
+    string[]
+    >([]);
   const [form, setForm] = useState({
     first_name: "",
     last_name: "",
@@ -61,7 +68,7 @@ export default function EditMemberPage() {
 
   useEffect(() => {
     async function loadData() {
-        const [memberResult, familiesResult, departmentsResult, activeDepartmentsResult,] =
+        const [memberResult, familiesResult, departmentsResult, activeDepartmentsResult, leadershipRolesResult, activeLeadershipRolesResult,] =
         await Promise.all([
             supabase
             .from("members")
@@ -88,6 +95,23 @@ export default function EditMemberPage() {
 
             supabase
             .from("departments")
+            .select("id, name")
+            .eq("is_active", true)
+            .order("name"),
+
+            supabase
+            .from("member_leadership_roles")
+            .select(`
+                leadership_role_id,
+                leadership_roles (
+                id,
+                name
+                )
+            `)
+            .eq("member_id", params.id),
+
+            supabase
+            .from("leadership_roles")
             .select("id, name")
             .eq("is_active", true)
             .order("name"),
@@ -120,6 +144,24 @@ export default function EditMemberPage() {
         }
 
         setDepartments(activeDepartmentsResult.data ?? []);
+
+        if (leadershipRolesResult.error) {
+        setError("Unable to load member leadership roles.");
+        return;
+        }
+
+        if (activeLeadershipRolesResult.error) {
+        setError("Unable to load leadership roles.");
+        return;
+        }
+
+        setSelectedLeadershipRoles(
+        (leadershipRolesResult.data ?? []).map(
+            (item) => item.leadership_role_id,
+        ),
+        );
+
+        setLeadershipRoles(activeLeadershipRolesResult.data ?? []);
 
       const loadedMember = memberResult.data as Member;
 
@@ -218,7 +260,39 @@ export default function EditMemberPage() {
         return;
     }
     }
-    
+
+    const { error: deleteLeadershipRolesError } = await supabase
+    .from("member_leadership_roles")
+    .delete()
+    .eq("member_id", params.id);
+
+    if (deleteLeadershipRolesError) {
+    setError(
+        "Member was updated, but leadership roles could not be updated.",
+    );
+    setSaving(false);
+    return;
+    }
+
+    if (form.is_leader && selectedLeadershipRoles.length > 0) {
+    const { error: insertLeadershipRolesError } = await supabase
+        .from("member_leadership_roles")
+        .insert(
+        selectedLeadershipRoles.map((roleId) => ({
+            member_id: params.id,
+            leadership_role_id: roleId,
+        })),
+        );
+
+    if (insertLeadershipRolesError) {
+        setError(
+        "Member was updated, but leadership roles could not be updated.",
+        );
+        setSaving(false);
+        return;
+    }
+    }
+
     router.push(`/members/${member.id}`);
     router.refresh();
   }
@@ -563,15 +637,65 @@ export default function EditMemberPage() {
                 <input
                   type="checkbox"
                   checked={form.is_leader}
-                  onChange={(event) =>
-                    updateField("is_leader", event.target.checked)
-                  }
+                    onChange={(event) => {
+                    const isLeader = event.target.checked;
+
+                    updateField("is_leader", isLeader);
+
+                    if (!isLeader) {
+                        setSelectedLeadershipRoles([]);
+                    }
+                    }}
                   className="h-4 w-4"
                 />
                 <span className="text-sm">
                   This member is a leader
                 </span>
               </label>
+
+                <div>
+                <label className="mb-2 block text-sm font-medium">
+                    Leadership roles
+                </label>
+
+                {!form.is_leader ? (
+                    <p className="text-sm text-gray-500">
+                    Select "This member is a leader" to assign leadership roles.
+                    </p>
+                ) : leadershipRoles.length === 0 ? (
+                    <p className="text-sm text-gray-500">
+                    No active leadership roles available.
+                    </p>
+                ) : (
+                    <div className="space-y-2">
+                    {leadershipRoles.map((role) => (
+                        <label
+                        key={role.id}
+                        className="flex items-center gap-2 text-sm"
+                        >
+                        <input
+                            type="checkbox"
+                            checked={selectedLeadershipRoles.includes(role.id)}
+                            onChange={(event) => {
+                            if (event.target.checked) {
+                                setSelectedLeadershipRoles((current) => [
+                                ...current,
+                                role.id,
+                                ]);
+                            } else {
+                                setSelectedLeadershipRoles((current) =>
+                                current.filter((id) => id !== role.id),
+                                );
+                            }
+                            }}
+                        />
+
+                        {role.name}
+                        </label>
+                    ))}
+                    </div>
+                )}
+                </div>
             </div>
           </section>
 

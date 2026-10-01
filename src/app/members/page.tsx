@@ -4,7 +4,7 @@ import MembersClient from "./members-client";
 export default async function MembersPage() {
   const supabase = await createClient();
 
-  const [{ data: members, error }, { data: families }] =
+  const [{ data: members, error }, { data: families }, { data: departments },] =
     await Promise.all([
       supabase
         .from("members")
@@ -31,6 +31,12 @@ export default async function MembersPage() {
         .select("name")
         .eq("is_active", true)
         .order("name"),
+
+        supabase
+        .from("departments")
+        .select("id, name")
+        .eq("is_active", true)
+        .order("name"),
     ]);
 
   if (error) {
@@ -47,6 +53,7 @@ export default async function MembersPage() {
     <MembersClient
       initialMembers={members ?? []}
       families={(families ?? []).map((family) => family.name)}
+      departments={departments ?? []}
     />
   );
 }

@@ -40,6 +40,13 @@ export default async function MemberPage({
             id,
             name
         )
+        ),
+        member_leadership_roles (
+        leadership_role_id,
+        leadership_roles (
+            id,
+            name
+        )
         )
     `)
     .eq("id", id)
@@ -190,6 +197,27 @@ export default async function MemberPage({
                 </div>
             ) : (
                 <p className="mt-1">No departments assigned</p>
+            )}
+            </div>
+
+            <div>
+            <p className="text-sm text-gray-500">Leadership roles</p>
+
+            {!member.is_leader ? (
+                <p className="mt-1">None</p>
+            ) : member.member_leadership_roles?.length ? (
+                <div className="mt-1 flex flex-wrap gap-2">
+                {member.member_leadership_roles.map((item) => (
+                    <span
+                    key={item.leadership_roles.id}
+                    className="rounded-full bg-gray-100 px-3 py-1 text-sm"
+                    >
+                    {item.leadership_roles.name}
+                    </span>
+                ))}
+                </div>
+            ) : (
+                <p className="mt-1">No leadership roles assigned</p>
             )}
             </div>
 

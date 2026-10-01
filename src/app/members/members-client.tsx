@@ -113,6 +113,74 @@ export default function MembersClient({
     department,
   ]);
 
+    function exportCsv() {
+    const headers = [
+        "Member ID",
+        "First Name",
+        "Last Name",
+        "Gender",
+        "Phone",
+        "Email",
+        "Family",
+        "Worker",
+        "Leader",
+        "Departments",
+        "Status",
+    ];
+
+    const rows = filteredMembers.map((member) => {
+        const memberFamily = Array.isArray(member.church_families)
+        ? member.church_families[0]?.name ?? ""
+        : member.church_families?.name ?? "";
+
+        const memberDepartmentNames = member.member_departments
+        ?.map((item) => {
+            const department = departments.find(
+            (department) => department.id === item.department_id,
+            );
+
+            return department?.name;
+        })
+        .filter(Boolean)
+        .join(", ") ?? "";
+
+        return [
+        `CH-${String(member.member_id).padStart(6, "0")}`,
+        member.first_name,
+        member.last_name,
+        member.gender,
+        member.phone ?? "",
+        member.email ?? "",
+        memberFamily,
+        member.is_worker ? "Yes" : "No",
+        member.is_leader ? "Yes" : "No",
+        memberDepartmentNames,
+        member.is_active ? "Active" : "Inactive",
+        ];
+    });
+
+    const csv = [headers, ...rows]
+        .map((row) =>
+        row
+            .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+            .join(","),
+        )
+        .join("\n");
+
+    const blob = new Blob([csv], {
+        type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "mychurchapp-members.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+    }
+
   function clearFilters() {
     setSearch("");
     setFamily("");
@@ -138,6 +206,14 @@ export default function MembersClient({
         >
           Add member
         </Link>
+
+        <button
+        type="button"
+        onClick={exportCsv}
+        className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-gray-50"
+        >
+        Export CSV
+        </button>
       </div>
 
       <section className="mt-8 rounded-lg border bg-white p-5">

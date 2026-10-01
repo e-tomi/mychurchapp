@@ -21,7 +21,10 @@ export default async function MembersPage() {
           is_active,
           church_families (
             name
-          )
+          ),
+          member_departments (
+            department_id
+            )
         `)
         .order("last_name", { ascending: true })
         .order("first_name", { ascending: true }),

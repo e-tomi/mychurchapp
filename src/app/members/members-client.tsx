@@ -19,22 +19,33 @@ type Member = {
   is_leader: boolean;
   is_active: boolean;
   church_families: Family | Family[];
+  member_departments: {
+    department_id: string;
+  }[];
 };
 
 type MembersPageProps = {
   initialMembers: Member[];
   families: string[];
+  departments: Department[];
+};
+
+type Department = {
+  id: string;
+  name: string;
 };
 
 export default function MembersClient({
   initialMembers,
   families,
+  departments,
 }: MembersPageProps) {
   const [search, setSearch] = useState("");
   const [family, setFamily] = useState("");
   const [status, setStatus] = useState("active");
   const [worker, setWorker] = useState("");
   const [leader, setLeader] = useState("");
+  const [department, setDepartment] = useState("");
 
   const filteredMembers = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -43,6 +54,12 @@ export default function MembersClient({
       const memberFamily = Array.isArray(member.church_families)
         ? member.church_families[0]?.name
         : member.church_families?.name;
+
+        const memberDepartmentIds =
+        member.member_departments?.map(
+            (item) => item.department_id,
+        ) ?? [];
+
 
       const matchesSearch =
         !query ||
@@ -73,12 +90,17 @@ export default function MembersClient({
         (leader === "yes" && member.is_leader) ||
         (leader === "no" && !member.is_leader);
 
+        const matchesDepartment =
+        !department ||
+        memberDepartmentIds.includes(department);
+
       return (
         matchesSearch &&
         matchesFamily &&
         matchesStatus &&
         matchesWorker &&
-        matchesLeader
+        matchesLeader &&
+        matchesDepartment
       );
     });
   }, [
@@ -88,6 +110,7 @@ export default function MembersClient({
     status,
     worker,
     leader,
+    department,
   ]);
 
   function clearFilters() {
@@ -96,6 +119,7 @@ export default function MembersClient({
     setStatus("active");
     setWorker("");
     setLeader("");
+    setDepartment("");
   }
 
   return (
@@ -229,6 +253,30 @@ export default function MembersClient({
               <option value="no">Non-leaders</option>
             </select>
           </div>
+
+            <div>
+            <label
+                htmlFor="department"
+                className="mb-1 block text-sm font-medium"
+            >
+                Department
+            </label>
+
+            <select
+                id="department"
+                value={department}
+                onChange={(event) => setDepartment(event.target.value)}
+                className="w-full rounded-md border px-3 py-2 text-sm"
+            >
+                <option value="">All departments</option>
+
+                {departments.map((item) => (
+                <option key={item.id} value={item.id}>
+                    {item.name}
+                </option>
+                ))}
+            </select>
+            </div>
         </div>
 
         <div className="mt-4 flex items-center justify-between">

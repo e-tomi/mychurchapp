@@ -19,7 +19,7 @@ export default function LogoutButton() {
     <button
       type="button"
       onClick={handleLogout}
-      className="rounded-md px-4 py-2 text-sm font-medium hover:bg-gray-100"
+      className="rounded-md px-4 py-2 text-sm font-medium hover:bg-background"
     >
       Sign out
     </button>

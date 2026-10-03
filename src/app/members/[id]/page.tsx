@@ -88,7 +88,7 @@ export default async function MemberPage({
           <div>
             <Link
               href="/members"
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm text-accent hover:underline"
             >
               ← Back to members
             </Link>
@@ -97,61 +97,61 @@ export default async function MemberPage({
               {member.first_name} {member.last_name}
             </h1>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-muted">
               CH-{String(member.member_id).padStart(6, "0")}
             </p>
           </div>
 
           <Link
             href={`/members/${member.id}/edit`}
-            className="inline-flex items-center justify-center rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
+            className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
           >
             Edit member
           </Link>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Personal information
             </h2>
 
             <dl className="mt-5 space-y-4">
               <div>
-                <dt className="text-sm text-gray-500">Gender</dt>
+                <dt className="text-sm text-muted">Gender</dt>
                 <dd className="mt-1">{member.gender}</dd>
               </div>
 
               <div>
-                <dt className="text-sm text-gray-500">Birthday</dt>
+                <dt className="text-sm text-muted">Birthday</dt>
                 <dd className="mt-1">{birthday}</dd>
               </div>
 
               <div>
-                <dt className="text-sm text-gray-500">Church family</dt>
+                <dt className="text-sm text-muted">Church family</dt>
                 <dd className="mt-1">{family?.name ?? "Not assigned"}</dd>
               </div>
             </dl>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Contact information
             </h2>
 
             <dl className="mt-5 space-y-4">
               <div>
-                <dt className="text-sm text-gray-500">Phone</dt>
+                <dt className="text-sm text-muted">Phone</dt>
                 <dd className="mt-1">{member.phone || "Not provided"}</dd>
               </div>
 
               <div>
-                <dt className="text-sm text-gray-500">Email</dt>
+                <dt className="text-sm text-muted">Email</dt>
                 <dd className="mt-1">{member.email || "Not provided"}</dd>
               </div>
 
               <div>
-                <dt className="text-sm text-gray-500">Address</dt>
+                <dt className="text-sm text-muted">Address</dt>
                 <dd className="mt-1 whitespace-pre-wrap">
                   {member.address || "Not provided"}
                 </dd>
@@ -159,28 +159,28 @@ export default async function MemberPage({
             </dl>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Church involvement
             </h2>
 
             <dl className="mt-5 space-y-4">
               <div>
-                <dt className="text-sm text-gray-500">Worker</dt>
+                <dt className="text-sm text-muted">Worker</dt>
                 <dd className="mt-1">
                   {member.is_worker ? "Yes" : "No"}
                 </dd>
               </div>
 
               <div>
-                <dt className="text-sm text-gray-500">Leader</dt>
+                <dt className="text-sm text-muted">Leader</dt>
                 <dd className="mt-1">
                   {member.is_leader ? "Yes" : "No"}
                 </dd>
               </div>
 
             <div>
-            <p className="text-sm text-gray-500">Departments</p>
+            <p className="text-sm text-muted">Departments</p>
 
             {!member.is_worker ? (
                 <p className="mt-1">None</p>
@@ -189,7 +189,7 @@ export default async function MemberPage({
                 {member.member_departments.map((item) => (
                     <span
                     key={item.departments.id}
-                    className="rounded-full bg-gray-100 px-3 py-1 text-sm"
+                    className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent"
                     >
                     {item.departments.name}
                     </span>
@@ -201,7 +201,7 @@ export default async function MemberPage({
             </div>
 
             <div>
-            <p className="text-sm text-gray-500">Leadership roles</p>
+            <p className="text-sm text-muted">Leadership roles</p>
 
             {!member.is_leader ? (
                 <p className="mt-1">None</p>
@@ -210,7 +210,7 @@ export default async function MemberPage({
                 {member.member_leadership_roles.map((item) => (
                     <span
                     key={item.leadership_roles.id}
-                    className="rounded-full bg-gray-100 px-3 py-1 text-sm"
+                    className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent"
                     >
                     {item.leadership_roles.name}
                     </span>
@@ -222,7 +222,7 @@ export default async function MemberPage({
             </div>
 
               <div>
-                <dt className="text-sm text-gray-500">Status</dt>
+                <dt className="text-sm text-muted">Status</dt>
                 <dd className="mt-1">
                   {member.is_active ? "Active" : "Inactive"}
                 </dd>
@@ -230,12 +230,12 @@ export default async function MemberPage({
             </dl>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Notes
             </h2>
 
-            <p className="mt-5 whitespace-pre-wrap text-gray-700">
+            <p className="mt-5 whitespace-pre-wrap text-foreground">
               {member.notes || "No notes"}
             </p>
           </section>

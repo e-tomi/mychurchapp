@@ -101,13 +101,13 @@ export default function DepartmentsClient({
     <main className="p-6 md:p-8">
       <div className="mb-8">
         <h1 className="text-2xl font-bold">Departments</h1>
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="mt-1 text-sm text-muted">
           Manage the departments available for church workers.
         </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[360px_1fr]">
-        <section className="rounded-lg border bg-white p-6">
+        <section className="rounded-lg border bg-surface p-6">
           <h2 className="text-lg font-semibold">Add department</h2>
 
           <form onSubmit={handleAddDepartment} className="mt-5 space-y-4">
@@ -156,14 +156,14 @@ export default function DepartmentsClient({
             <button
               type="submit"
               disabled={saving}
-              className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-50"
             >
               {saving ? "Adding..." : "Add department"}
             </button>
           </form>
         </section>
 
-        <section className="rounded-lg border bg-white">
+        <section className="rounded-lg border bg-surface">
           <div className="border-b px-6 py-4">
             <h2 className="font-semibold">
               Departments ({departments.length})
@@ -171,7 +171,7 @@ export default function DepartmentsClient({
           </div>
 
           {departments.length === 0 ? (
-            <div className="p-6 text-sm text-gray-600">
+            <div className="p-6 text-sm text-muted">
               No departments have been added yet.
             </div>
           ) : (
@@ -185,12 +185,12 @@ export default function DepartmentsClient({
                     <div className="font-medium">{department.name}</div>
 
                     {department.description && (
-                      <div className="mt-1 text-sm text-gray-600">
+                      <div className="mt-1 text-sm text-muted">
                         {department.description}
                       </div>
                     )}
 
-                    <div className="mt-1 text-xs text-gray-500">
+                    <div className="mt-1 text-xs text-muted">
                       {department.is_active ? "Active" : "Inactive"}
                     </div>
                   </div>
@@ -198,7 +198,7 @@ export default function DepartmentsClient({
                   <button
                     type="button"
                     onClick={() => toggleDepartment(department)}
-                    className="rounded-md border px-3 py-2 text-sm font-medium hover:bg-gray-50"
+                    className="rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-background"
                   >
                     {department.is_active ? "Deactivate" : "Activate"}
                   </button>

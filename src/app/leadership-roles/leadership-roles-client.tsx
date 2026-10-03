@@ -100,12 +100,12 @@ export default function LeadershipRolesClient({
       <div>
         <h1 className="text-2xl font-bold">Leadership Roles</h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-muted">
           Manage the leadership roles available to church members.
         </p>
       </div>
 
-      <section className="mt-6 rounded-lg border bg-white p-6">
+      <section className="mt-6 rounded-lg border bg-surface p-6">
         <h2 className="text-lg font-semibold">Add leadership role</h2>
 
         <form onSubmit={handleAddRole} className="mt-5 space-y-4">
@@ -156,18 +156,18 @@ export default function LeadershipRolesClient({
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-50"
           >
             {saving ? "Adding..." : "Add role"}
           </button>
         </form>
       </section>
 
-      <section className="mt-6 rounded-lg border bg-white p-6">
+      <section className="mt-6 rounded-lg border bg-surface p-6">
         <h2 className="text-lg font-semibold">Leadership roles</h2>
 
         {roles.length === 0 ? (
-          <p className="mt-4 text-sm text-gray-500">
+          <p className="mt-4 text-sm text-muted">
             No leadership roles have been added yet.
           </p>
         ) : (
@@ -181,12 +181,12 @@ export default function LeadershipRolesClient({
                   <p className="font-medium">{role.name}</p>
 
                   {role.description && (
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
                       {role.description}
                     </p>
                   )}
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-muted">
                     {role.is_active ? "Active" : "Inactive"}
                   </p>
                 </div>
@@ -194,7 +194,7 @@ export default function LeadershipRolesClient({
                 <button
                   type="button"
                   onClick={() => toggleRole(role)}
-                  className="rounded-md border px-3 py-2 text-sm font-medium hover:bg-gray-50"
+                  className="rounded-md border border-border px-3 py-2 text-sm font-medium hover:bg-background"
                 >
                   {role.is_active ? "Deactivate" : "Activate"}
                 </button>

@@ -485,12 +485,12 @@ export default function ImportPage() {
       <div>
         <h1 className="text-2xl font-bold">Import Members</h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-muted">
           Import member records from a CSV file.
         </p>
       </div>
 
-      <section className="mt-6 rounded-lg border bg-white p-6">
+      <section className="mt-6 rounded-lg border bg-surface p-6">
         <h2 className="text-lg font-semibold">Upload CSV</h2>
 
         <div className="mt-4">
@@ -509,7 +509,7 @@ export default function ImportPage() {
         )}
 
         {fileName && (
-          <p className="mt-4 text-sm text-gray-600">
+          <p className="mt-4 text-sm text-muted">
             Selected file: <strong>{fileName}</strong>
           </p>
         )}
@@ -520,7 +520,7 @@ export default function ImportPage() {
               CSV preview
             </h3>
 
-            <pre className="mt-2 max-h-80 overflow-auto rounded-md bg-gray-50 p-4 text-xs">
+            <pre className="mt-2 max-h-80 overflow-auto rounded-md bg-background p-4 text-xs">
               {csvText}
             </pre>
             {parsedCsv && (
@@ -531,7 +531,7 @@ export default function ImportPage() {
 
                 <div className="mt-2 overflow-x-auto rounded-md border">
                 <table className="min-w-full text-left text-sm">
-                    <thead className="bg-gray-50">
+                    <thead className="bg-background">
                     <tr>
                         {parsedCsv.headers.map((header) => (
                         <th
@@ -562,7 +562,7 @@ export default function ImportPage() {
                 </div>
 
                 {parsedCsv.rows.length > 10 && (
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-muted">
                     Showing the first 10 rows of {parsedCsv.rows.length}.
                 </p>
                 )}
@@ -576,7 +576,7 @@ export default function ImportPage() {
 
                 <div className="mt-2 overflow-x-auto rounded-md border">
                 <table className="min-w-full text-left text-sm">
-                    <thead className="border-b bg-gray-50">
+                    <thead className="border-b bg-background">
                     <tr>
                         <th className="px-3 py-2">Row</th>
                         <th className="px-3 py-2">Name</th>
@@ -635,7 +635,7 @@ export default function ImportPage() {
                 </div>
 
                 {normalizedRows.length > 10 && (
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-muted">
                     Showing the first 10 of {normalizedRows.length} rows.
                 </p>
                 )}
@@ -678,7 +678,7 @@ export default function ImportPage() {
                     <button
                     type="button"
                     onClick={() => setShowImportConfirmation(true)}
-                    className="mt-4 rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
+                    className="mt-4 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
                     >
                     Import Members
                     </button>
@@ -710,13 +710,13 @@ export default function ImportPage() {
                 Confirm Import
                 </h3>
 
-                <p className="mt-1 text-sm text-gray-700">
+                <p className="mt-1 text-sm text-foreground">
                 You are about to import{" "}
                 <strong>{normalizedRows.length}</strong>{" "}
                 member records.
                 </p>
 
-                <p className="mt-1 text-sm text-gray-700">
+                <p className="mt-1 text-sm text-foreground">
                 No records will be imported until you confirm.
                 </p>
 
@@ -724,7 +724,7 @@ export default function ImportPage() {
                 <button
                     type="button"
                     onClick={() => setShowImportConfirmation(false)}
-                    className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-white"
+                    className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-background"
                 >
                     Cancel
                 </button>
@@ -733,7 +733,7 @@ export default function ImportPage() {
                 type="button"
                 onClick={handleImport}
                 disabled={isImporting}
-                className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                 {isImporting ? "Importing..." : "Confirm Import"}
                 </button>

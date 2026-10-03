@@ -36,11 +36,11 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md rounded-lg bg-white p-8 shadow">
+    <main className="flex min-h-screen items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md rounded-lg border border-border bg-surface p-8 shadow-sm">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-bold">MyChurchApp</h1>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-muted">
             Church Administration System
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2"
+              className="w-full rounded-md border border-border px-3 py-2 focus:border-accent focus:ring-2 focus:ring-accent"
               placeholder="admin@example.com"
             />
           </div>
@@ -79,7 +79,7 @@ export default function LoginPage() {
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2"
+              className="w-full rounded-md border border-border px-3 py-2 focus:border-accent focus:ring-2 focus:ring-accent"
               placeholder="••••••••"
             />
           </div>
@@ -93,12 +93,12 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-black px-4 py-2 font-medium text-white disabled:opacity-50"
+            className="w-full rounded-md bg-accent px-4 py-2 font-medium text-white hover:bg-accent-hover disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
           <Link href="/forgot-password"
-                className="text-sm text-blue-600 hover:underline"
+                className="text-sm text-accent hover:underline"
                 >
                 Forgot password?
             </Link>

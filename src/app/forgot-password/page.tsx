@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md">
         <h1 className="text-3xl font-bold">Forgot password?</h1>
 
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-muted">
           Enter your email address and we’ll send you a password reset link.
         </p>
 
@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-md bg-black px-4 py-2 text-white disabled:opacity-50"
+            className="w-full rounded-md bg-accent px-4 py-2 text-white hover:bg-accent-hover disabled:opacity-50"
           >
             {loading ? "Sending..." : "Send reset link"}
           </button>
@@ -82,7 +82,7 @@ export default function ForgotPasswordPage() {
 
         <Link
           href="/login"
-          className="mt-4 inline-block text-sm text-blue-600 hover:underline"
+          className="mt-4 inline-block text-sm text-accent hover:underline"
         >
           Back to login
         </Link>

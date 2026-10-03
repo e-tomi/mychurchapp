@@ -195,14 +195,14 @@ export default function MembersClient({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold">Members</h1>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-muted">
             Manage church members and their information.
           </p>
         </div>
 
         <Link
           href="/members/new"
-          className="inline-flex items-center justify-center rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
+          className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-hover"
         >
           Add member
         </Link>
@@ -210,13 +210,13 @@ export default function MembersClient({
         <button
         type="button"
         onClick={exportCsv}
-        className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-gray-50"
+        className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-background"
         >
         Export CSV
         </button>
       </div>
 
-      <section className="mt-8 rounded-lg border bg-white p-5">
+      <section className="mt-8 rounded-lg border bg-surface p-5">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <label
@@ -356,7 +356,7 @@ export default function MembersClient({
         </div>
 
         <div className="mt-4 flex items-center justify-between">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted">
             Showing {filteredMembers.length} of{" "}
             {initialMembers.length} members
           </p>
@@ -364,7 +364,7 @@ export default function MembersClient({
           <button
             type="button"
             onClick={clearFilters}
-            className="text-sm text-blue-600 hover:underline"
+            className="text-sm text-accent hover:underline"
           >
             Clear filters
           </button>
@@ -374,7 +374,7 @@ export default function MembersClient({
       {filteredMembers.length > 0 ? (
         <div className="mt-6 overflow-x-auto rounded-lg border">
           <table className="min-w-full divide-y">
-            <thead className="bg-gray-50">
+            <thead className="bg-background">
               <tr>
                 <th className="px-4 py-3 text-left text-sm font-medium">
                   Member ID
@@ -400,7 +400,7 @@ export default function MembersClient({
               </tr>
             </thead>
 
-            <tbody className="divide-y bg-white">
+            <tbody className="divide-y bg-surface">
               {filteredMembers.map((member) => {
                 const memberFamily = Array.isArray(
                   member.church_families
@@ -418,7 +418,7 @@ export default function MembersClient({
                     <td className="whitespace-nowrap px-4 py-3 text-sm">
                       <Link
                         href={`/members/${member.id}`}
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-medium text-accent hover:underline"
                       >
                         {member.first_name} {member.last_name}
                       </Link>
@@ -455,7 +455,7 @@ export default function MembersClient({
             No matching members
           </h2>
 
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="mt-2 text-sm text-muted">
             Try changing your search or filters.
           </p>
         </div>

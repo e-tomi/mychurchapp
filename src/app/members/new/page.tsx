@@ -201,7 +201,7 @@ export default function NewMemberPage() {
       <div className="mx-auto max-w-3xl">
         <div>
           <h1 className="text-3xl font-bold">Add member</h1>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-muted">
             Add a new member to the church database.
           </p>
         </div>
@@ -210,7 +210,7 @@ export default function NewMemberPage() {
           onSubmit={handleSubmit}
           className="mt-8 space-y-8"
         >
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Basic information
             </h2>
@@ -310,7 +310,7 @@ export default function NewMemberPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Contact information
             </h2>
@@ -375,12 +375,12 @@ export default function NewMemberPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Birthday
             </h2>
 
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="mt-1 text-sm text-muted">
               Only the day and month are stored.
             </p>
 
@@ -440,7 +440,7 @@ export default function NewMemberPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Church involvement
             </h2>
@@ -471,15 +471,15 @@ export default function NewMemberPage() {
             </label>
 
             {!form.is_leader ? (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted">
                 Select "This member is a leader" to assign leadership roles.
                 </p>
             ) : loadingLeadershipRoles ? (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted">
                 Loading leadership roles...
                 </p>
             ) : leadershipRoles.length === 0 ? (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted">
                 No active leadership roles available.
                 </p>
             ) : (
@@ -537,15 +537,15 @@ export default function NewMemberPage() {
                 </label>
 
                 {!form.is_worker ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted">
                     Select "This member is a worker" to assign departments.
                     </p>
                 ) : loadingDepartments ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted">
                     Loading departments...
                     </p>
                 ) : departments.length === 0 ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted">
                     No active departments available.
                     </p>
                 ) : (
@@ -582,7 +582,7 @@ export default function NewMemberPage() {
             </div>
           </section>
 
-          <section className="rounded-lg border bg-white p-6">
+          <section className="rounded-lg border bg-surface p-6">
             <h2 className="text-lg font-semibold">
               Notes
             </h2>
@@ -608,7 +608,7 @@ export default function NewMemberPage() {
             <button
               type="button"
               onClick={() => router.push("/members")}
-              className="rounded-md border px-4 py-2 text-sm font-medium hover:bg-gray-50"
+              className="rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-background"
             >
               Cancel
             </button>
@@ -616,7 +616,7 @@ export default function NewMemberPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-md bg-black px-5 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+              className="rounded-md bg-accent px-5 py-2 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-50"
             >
               {saving ? "Saving..." : "Save member"}
             </button>

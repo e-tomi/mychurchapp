@@ -77,7 +77,7 @@ export default async function DashboardPage() {
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
 
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-muted">
             Welcome to MyChurchApp.
           </p>
         </div>
@@ -86,32 +86,32 @@ export default async function DashboardPage() {
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">
-        <div className="rounded-lg border bg-white p-6">
-          <p className="text-sm text-gray-500">Active members</p>
+        <div className="rounded-lg border bg-surface p-6">
+          <p className="text-sm text-muted">Active members</p>
 
-          <p className="mt-2 text-3xl font-bold">
+          <p className="mt-2 text-3xl font-bold text-accent">
             {totalMembers ?? 0}
           </p>
         </div>
 
-        <div className="rounded-lg border bg-white p-6">
-          <p className="text-sm text-gray-500">Active workers</p>
+        <div className="rounded-lg border bg-surface p-6">
+          <p className="text-sm text-muted">Active workers</p>
 
-          <p className="mt-2 text-3xl font-bold">
+          <p className="mt-2 text-3xl font-bold text-accent">
             {totalWorkers ?? 0}
           </p>
         </div>
 
-        <div className="rounded-lg border bg-white p-6">
-          <p className="text-sm text-gray-500">Active leaders</p>
+        <div className="rounded-lg border bg-surface p-6">
+          <p className="text-sm text-muted">Active leaders</p>
 
-          <p className="mt-2 text-3xl font-bold">
+          <p className="mt-2 text-3xl font-bold text-accent">
             {totalLeaders ?? 0}
           </p>
         </div>
       </div>
 
-      <section className="mt-6 rounded-lg border bg-white p-6">
+      <section className="mt-6 rounded-lg border bg-surface p-6">
         <h2 className="text-lg font-semibold">
           Members by church family
         </h2>
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      <section className="mt-6 rounded-lg border bg-white p-6">
+      <section className="mt-6 rounded-lg border bg-surface p-6">
         <h2 className="text-lg font-semibold">
           Active workers by department
         </h2>

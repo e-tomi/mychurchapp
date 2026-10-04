@@ -1,6 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+const protectedRoutes = [
+  "/dashboard",
+  "/members",
+  "/departments",
+  "/leadership-roles",
+  "/import",
+];
+
+function isWithinRoute(pathname: string, route: string) {
+  return pathname === route || pathname.startsWith(`${route}/`);
+}
+
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({
     request,
@@ -39,21 +51,24 @@ export async function updateSession(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  const isLoginPage = pathname === "/login";
-
-  // Not authenticated → send to login.
-  if (!user && !isLoginPage) {
+  if (pathname === "/") {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
-
+    url.pathname = user ? "/dashboard" : "/login";
     return NextResponse.redirect(url);
   }
 
-  // Already authenticated → don't allow login page.
-  if (user && isLoginPage) {
+  if (user && pathname === "/login") {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
+    return NextResponse.redirect(url);
+  }
 
+  const isProtectedRoute = protectedRoutes.some((route) =>
+    isWithinRoute(pathname, route),
+  );
+  if (!user && isProtectedRoute) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
     return NextResponse.redirect(url);
   }
 

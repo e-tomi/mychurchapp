@@ -186,14 +186,16 @@ export default async function MemberPage({
                 <p className="mt-1">None</p>
             ) : member.member_departments?.length ? (
                 <div className="mt-1 flex flex-wrap gap-2">
-                {member.member_departments.map((item) => (
-                    <span
-                    key={item.departments.id}
-                    className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent"
-                    >
-                    {item.departments.name}
-                    </span>
-                ))}
+              {member.member_departments.flatMap((item) =>
+                item.departments.map((department) => (
+                <span
+                  key={department.id}
+                  className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent"
+                >
+                  {department.name}
+                </span>
+                )),
+              )}
                 </div>
             ) : (
                 <p className="mt-1">No departments assigned</p>
@@ -207,14 +209,16 @@ export default async function MemberPage({
                 <p className="mt-1">None</p>
             ) : member.member_leadership_roles?.length ? (
                 <div className="mt-1 flex flex-wrap gap-2">
-                {member.member_leadership_roles.map((item) => (
-                    <span
-                    key={item.leadership_roles.id}
-                    className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent"
-                    >
-                    {item.leadership_roles.name}
-                    </span>
-                ))}
+              {member.member_leadership_roles.flatMap((item) =>
+                item.leadership_roles.map((role) => (
+                <span
+                  key={role.id}
+                  className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent"
+                >
+                  {role.name}
+                </span>
+                )),
+              )}
                 </div>
             ) : (
                 <p className="mt-1">No leadership roles assigned</p>

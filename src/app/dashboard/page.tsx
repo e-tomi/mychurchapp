@@ -1,4 +1,3 @@
-import LogoutButton from "@/components/auth/logout-button";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function DashboardPage() {
@@ -73,7 +72,7 @@ export default async function DashboardPage() {
 
   return (
     <main className="p-8">
-      <div className="flex items-center justify-between">
+      <div>
         <div>
           <h1 className="text-3xl font-bold">Dashboard</h1>
 
@@ -82,7 +81,6 @@ export default async function DashboardPage() {
           </p>
         </div>
 
-        <LogoutButton />
       </div>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">
